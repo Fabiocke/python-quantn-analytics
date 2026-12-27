@@ -78,8 +78,9 @@ def teste_violacao_var(series, volumes, nc, dias, ewma):
 #          cada período no qual o teste de backtesting é realizado.
 # dias: representa o número de dias que o VaR será testado.
 def backtesting(series, volumes, nc, periodo, dias, ewma = False):
+    series = np.asarray(series)
     # Divide as séries em períodos com a quantidade de dias indicado
-    list_series = [series[:, i: i + periodo + dias] for i in range(len(df) - periodo - dias)]
+    list_series = [series[:, i: i + periodo + dias] for i in range(series.shape[1] - periodo - dias)]
 
     # Gera os testes
     testes = [teste_violacao_var(series, volumes, nc, dias, ewma) for series in list_series]
@@ -118,7 +119,7 @@ def gerar_composicao_carteira(series, rf, seed = None):
     retorno = (pesos * medias).sum()
     vol = vol_portfolio(series, pesos)
     
-    sharpe_ratio = (r - rf) / vol
+    sharpe_ratio = (retorno - rf) / vol
     
     return pesos, retorno, vol, sharpe_ratio
     

@@ -2,3 +2,7 @@ Untitled.ipynb
 risco.pptx
 __pycache__
 .ipynb_checkpoints
+
+.pytest_cache/
+*.py[cod]
+.venv/
